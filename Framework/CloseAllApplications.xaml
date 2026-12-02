@@ -1,0 +1,118 @@
+<Activity xmlns:diag="clr-namespace:System.Diagnostics;assembly=System.Diagnostics.Process" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" mc:Ignorable="sap sap2010" x:Class="Framework_CloseAllApplications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members><x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" /></x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Security.Cryptography</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+    <x:String>UiPath.UIAutomationNext.Activities</x:String><x:String>System.Security</x:String><x:String>System.Diagnostics</x:String></sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.Extensions</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>ReusableComponents</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Cryptography.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+    <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference><AssemblyReference>System.Diagnostics.Process</AssemblyReference></sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Close applications" sap2010:WorkflowViewState.IdRef="Sequence_21">
+  <ui:LogMessage DisplayName="Log Close applications start" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Start Close applications&quot;]"/>
+  <TryCatch DisplayName="Close applications" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch.Try>
+      <Sequence DisplayName="Execute Close applications" sap2010:WorkflowViewState.IdRef="Sequence_19">
+        <If DisplayName="Close only remembered browser" sap2010:WorkflowViewState.IdRef="If_9" Condition="[in_Config IsNot Nothing AndAlso in_Config.ContainsKey(&quot;_CareTendWindow&quot;) AndAlso in_Config(&quot;_CareTendWindow&quot;) IsNot Nothing]">
+          <If.Then>
+            <Sequence DisplayName="Close only remembered browser then" sap2010:WorkflowViewState.IdRef="Sequence_17">
+              <uix:NApplicationCard DisplayName="Close owned CareTend tab" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" Version="V2" HealingAgentBehavior="Disabled" Timeout="[CDbl(in_Config(&quot;CareTendTimeoutSeconds&quot;))]" InUiElement="[DirectCast(in_Config(&quot;_CareTendWindow&quot;),UiPath.Core.UiElement)]" OpenMode="Never" CloseMode="Never">
+                <uix:NApplicationCard.Body>
+                  <ActivityAction x:TypeArguments="x:Object">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="x:Object" Name="applicationSession"/>
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="CareTend actions" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                      <uix:NNavigateBrowser DisplayName="Close CareTend browser tab" sap2010:WorkflowViewState.IdRef="NNavigateBrowser_1" Action="CloseTab" Version="V5"/>
+                    </Sequence>
+                  </ActivityAction>
+                </uix:NApplicationCard.Body>
+              </uix:NApplicationCard>
+              <Assign DisplayName="Clear owned browser handle" sap2010:WorkflowViewState.IdRef="Assign_7">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Object">[in_Config("_CareTendWindow")]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Object">[Nothing]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </If.Then>
+        </If>
+        <If DisplayName="Log initialized Dispatcher summary" sap2010:WorkflowViewState.IdRef="If_10" Condition="[in_Config IsNot Nothing AndAlso in_Config.ContainsKey(&quot;_DispatchedCount&quot;)]">
+          <If.Then>
+            <Sequence DisplayName="Log initialized Dispatcher summary then" sap2010:WorkflowViewState.IdRef="Sequence_18">
+              <ui:LogMessage DisplayName="Log Dispatcher counters" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Dispatcher summary: added=&quot; &amp; in_Config(&quot;_DispatchedCount&quot;).ToString() &amp; &quot;; duplicates=&quot; &amp; in_Config(&quot;_DuplicateCount&quot;).ToString() &amp; &quot;; business rejected=&quot; &amp; in_Config(&quot;_BusinessRejectedCount&quot;).ToString() &amp; &quot;; system failed=&quot; &amp; in_Config(&quot;_TerminalSystemFailures&quot;).ToString() &amp; &quot;; emails submitted=&quot; &amp; in_Config(&quot;_NotificationsSent&quot;).ToString() &amp; &quot;; email failures=&quot; &amp; in_Config(&quot;_NotificationFailures&quot;).ToString()]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <ui:LogMessage DisplayName="Log Close applications end" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;End Close applications: Success&quot;]"/>
+      </Sequence>
+    </TryCatch.Try>
+    <TryCatch.Catches>
+      <Catch x:TypeArguments="s:Exception">
+        <ActivityAction x:TypeArguments="s:Exception">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Report Close applications failure" sap2010:WorkflowViewState.IdRef="Sequence_20">
+            <ui:LogMessage DisplayName="Log Close applications failure" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Warn" Message="[&quot;End Close applications: Failed (&quot; &amp; exception.GetType().Name &amp; &quot;)&quot;]"/>
+            <Rethrow DisplayName="Preserve Close applications failure" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+          </Sequence>
+        </ActivityAction>
+      </Catch>
+    </TryCatch.Catches>
+  </TryCatch>
+</Sequence>
+</Activity>

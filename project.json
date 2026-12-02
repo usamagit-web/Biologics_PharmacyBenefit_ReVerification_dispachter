@@ -1,0 +1,110 @@
+{
+  "name": "PharmacyBenefit_ReVerification_Dispatcher",
+  "projectId": "f00cb6b7-eebf-4a37-a7f1-3eefe140b06e",
+  "description": "Dispatches pharmacy benefit insurance re-verification requests for Biologics by McKesson by collecting and validating input data and adding eligible records to an Orchestrator queue for processing by the Performer. Built using UiPath REFramework with reusable components, centralized configuration, logging, and exception handling.",
+  "main": "Main.xaml",
+  "dependencies": {
+    "ReusableComponents": "[1.0.23]",
+    "UiPath.Cryptography.Activities": "[2.2.1]",
+    "UiPath.Excel.Activities": "[3.2.1]",
+    "UiPath.MicrosoftOffice365.Activities": "[3.12.10]",
+    "UiPath.System.Activities": "26.2.5",
+    "UiPath.Testing.Activities": "[25.10.3]",
+    "UiPath.UIAutomation.Activities": "26.10.5",
+    "UiPath.WebAPI.Activities": "2.3.2"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.1",
+  "studioVersion": "26.0.204.0",
+  "projectVersion": "1.0.4-alpha",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
+    "workflowSerialization": "NewtonsoftJson",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*",
+      "*username*",
+      "*SecureText*",
+      "*Reporting*",
+      "*payload*",
+      "*details*",
+      "*Config*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession",
+    "robotVersion": "26.10.0"
+  },
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "arguments": {
+    "input": [
+      {
+        "name": "in_ConfigBucketName",
+        "type": "System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "required": false,
+        "hasDefault": true,
+        "isExpression": false,
+        "defaultValue": "InsuranceReverification_Configs"
+      },
+      {
+        "name": "in_ConfigBucketFolder",
+        "type": "System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "required": false,
+        "hasDefault": true,
+        "isExpression": false,
+        "defaultValue": "InsuranceReVerification"
+      }
+    ],
+    "output": []
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "8ca43caa-a198-44c1-a274-49dd24cb1b72",
+      "input": [
+        {
+          "name": "in_ConfigBucketName",
+          "type": "System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+          "required": false,
+          "hasDefault": true,
+          "isExpression": false,
+          "defaultValue": "InsuranceReverification_Configs"
+        },
+        {
+          "name": "in_ConfigBucketFolder",
+          "type": "System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+          "required": false,
+          "hasDefault": true,
+          "isExpression": false,
+          "defaultValue": "InsuranceReVerification"
+        }
+      ],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows",
+  "dotNetVersion": "net10.0"
+}

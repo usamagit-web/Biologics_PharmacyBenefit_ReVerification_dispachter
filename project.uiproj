@@ -1,0 +1,6 @@
+{
+  "Name": "PharmacyBenefit_ReVerification_Dispatcher",
+  "ProjectType": "Process",
+  "Description": "Dispatches pharmacy benefit insurance re-verification requests for Biologics by McKesson by collecting and validating input data and adding eligible records to an Orchestrator queue for processing by the Performer. Built using UiPath REFramework with reusable components, centralized configuration, logging, and exception handling.",
+  "MainFile": "Main.xaml"
+}

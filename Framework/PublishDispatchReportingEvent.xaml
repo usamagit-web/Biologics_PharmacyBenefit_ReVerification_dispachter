@@ -1,0 +1,226 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="PublishDispatchReportingEvent" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_PatientRecord" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="in_Reference" Type="InArgument(x:String)" />
+    <x:Property Name="in_Outcome" Type="InArgument(x:String)" />
+    <x:Property Name="in_Stage" Type="InArgument(x:String)" />
+    <x:Property Name="in_RowNumber" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_RetryNumber" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_Exception" Type="InArgument(s:Exception)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="16">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="16">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Globalization</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Publish one terminal Dispatcher failure without retrying patient work" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="eventId" />
+      <Variable x:TypeArguments="x:String" Name="reference" />
+      <Variable x:TypeArguments="x:String" Name="payload" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="details" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="payloads" />
+      <Variable x:TypeArguments="scg:HashSet(x:String)" Name="sent" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log reporting publication start" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Start publish Dispatcher reporting event&quot;]" />
+    <TryCatch DisplayName="Contain publication failure separately from patient processing" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Prepare immutable final event and publish once" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <If Condition="[Not New String(){&quot;BusinessException&quot;,&quot;SystemException&quot;}.Contains(in_Outcome) OrElse in_Exception Is Nothing OrElse (in_PatientRecord IsNot Nothing AndAlso in_Outcome=&quot;SystemException&quot; AndAlso in_RetryNumber&lt;CInt(in_Config(&quot;MaxRetryNumber&quot;)))]" DisplayName="Require a final failure and original exception" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Then>
+              <Sequence DisplayName="Reject nonterminal publication request" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Throw DisplayName="Terminal Dispatcher failure required" Exception="[New ArgumentException(&quot;Reporting publication requires a terminal Dispatcher failure.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <Assign DisplayName="Build stable event identity for this run and source row" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[eventId]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("_RunId"),String) &amp; "-DISP-" &amp; in_RowNumber.ToString(CultureInfo.InvariantCulture)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[Not in_Config.ContainsKey(&quot;_DispatchReportingPayloads&quot;)]" DisplayName="Create run-scoped immutable event cache" sap2010:WorkflowViewState.IdRef="If_2">
+            <If.Then>
+              <Sequence DisplayName="Initialize reporting payload cache" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Assign DisplayName="Retain payloads by stable identity" sap2010:WorkflowViewState.IdRef="Assign_2">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Object">[in_Config("_DispatchReportingPayloads")]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Object">[New Dictionary(Of String,String)(StringComparer.Ordinal)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Retain acknowledged publications for this run" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Object">[in_Config("_DispatchReportingSent")]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Object">[New HashSet(Of String)(StringComparer.Ordinal)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Then>
+          </If>
+          <Assign DisplayName="Read run-scoped payload cache" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[payloads]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[DirectCast(in_Config("_DispatchReportingPayloads"),Dictionary(Of String,String))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Read run-scoped publication acknowledgments" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:HashSet(x:String)">[sent]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:HashSet(x:String)">[DirectCast(in_Config("_DispatchReportingSent"),HashSet(Of String))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[Not payloads.ContainsKey(eventId)]" DisplayName="Create event snapshot once so redelivery cannot change its timestamp" sap2010:WorkflowViewState.IdRef="If_3">
+            <If.Then>
+              <Sequence DisplayName="Snapshot source failure in Reporter schema one" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <Assign DisplayName="Preserve source reference or explicit job-level reference" sap2010:WorkflowViewState.IdRef="Assign_6">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[reference]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(in_Reference),If(in_PatientRecord Is Nothing,"DISPATCHER-INIT-" &amp; DirectCast(in_Config("_RunId"),String),"ROW-" &amp; in_RowNumber.ToString(CultureInfo.InvariantCulture)),in_Reference.Trim())]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Create failure context without inventing unavailable patient data" sap2010:WorkflowViewState.IdRef="Assign_7">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[details]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[New Dictionary(Of String,Object) From {{"PatientIdentifierField",DirectCast(in_Config("PatientIdentifierField"),String)},{"FailedStage",If(String.IsNullOrWhiteSpace(in_Stage),"Dispatch patient input",in_Stage.Trim())},{"ExceptionType",in_Exception.GetType().FullName},{"ExceptionMessage",in_Exception.Message},{"SourceMode",DirectCast(in_Config("PatientSourceLabel"),String)}}]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Copy available diagnostic fields from the rejected source row" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[New String(){&quot;PatientIdentifier&quot;,&quot;SourceQueue&quot;,&quot;LastEventType&quot;,&quot;LastEventDate&quot;,&quot;OnFileBIN&quot;,&quot;OnFilePCN&quot;,&quot;OnFilePayerName&quot;,&quot;OnFileMemberId&quot;}]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:String" Name="field" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Retain known field or explicit unavailable value" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <Assign DisplayName="Copy patient context without changing validation outcome" sap2010:WorkflowViewState.IdRef="Assign_8">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Object">[details(field)]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Object">[If(in_PatientRecord Is Nothing OrElse Not in_PatientRecord.Table.Columns.Contains(field) OrElse in_PatientRecord.IsNull(field),String.Empty,in_PatientRecord(field).ToString())]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <Assign DisplayName="Serialize immutable terminal reporting event" sap2010:WorkflowViewState.IdRef="Assign_9">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[payloads(eventId)]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[JObject.FromObject(New With {.SchemaVersion=1,.ReportingEventId=eventId,.RequestReference=reference,.SourceProcess="Dispatcher",.SourceAttemptId=eventId,.VerificationCycle=DirectCast(in_Config("VerificationCycle"),String),.Outcome=in_Outcome,.OutcomeRecordedAtUtc=DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'",CultureInfo.InvariantCulture),.IsTerminal=True,.IsSimulated=String.Equals(DirectCast(in_Config("PatientSourceLabel"),String),"MockCSV",StringComparison.OrdinalIgnoreCase),.StatusApplied=False,.RetryNumber=If(in_PatientRecord Is Nothing,0,in_RetryNumber),.MaxRetries=If(in_PatientRecord Is Nothing,0,CInt(in_Config("MaxRetryNumber"))),.Data=details}).ToString(Formatting.None)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Then>
+          </If>
+          <If Condition="[Not sent.Contains(eventId)]" DisplayName="Publish only when this run has no confirmed queue acceptance" sap2010:WorkflowViewState.IdRef="If_4">
+            <If.Then>
+              <Sequence DisplayName="Send final outcome to the configured reporting queue" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <Assign DisplayName="Use the original event snapshot" sap2010:WorkflowViewState.IdRef="Assign_10">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[payload]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[payloads(eventId)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Add terminal Dispatcher event to reporting queue" FolderPath="[DirectCast(in_Config(&quot;ReportingQueueFolder&quot;),String)]" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="Normal" QueueType="[DirectCast(in_Config(&quot;ReportingQueueName&quot;),String)]" Reference="[reference &amp; &quot;|&quot; &amp; eventId]">
+                  <ui:AddQueueItem.ItemInformation>
+                    <InArgument x:TypeArguments="x:String" x:Key="EventJson">[payload]</InArgument>
+                  </ui:AddQueueItem.ItemInformation>
+                </ui:AddQueueItem>
+                <Assign DisplayName="Remember confirmed queue acceptance" sap2010:WorkflowViewState.IdRef="Assign_11">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="scg:HashSet(x:String)">[sent]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="scg:HashSet(x:String)">[New HashSet(Of String)(sent.Concat(New String(){eventId}),StringComparer.Ordinal)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Persist updated run-scoped acknowledgment set" sap2010:WorkflowViewState.IdRef="Assign_12">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Object">[in_Config("_DispatchReportingSent")]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Object">[sent]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:LogMessage DisplayName="Log confirmed reporting queue acceptance" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Dispatcher reporting event queued. EventId=&quot; &amp; eventId]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:LogMessage DisplayName="Log reporting publication end" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;End publish Dispatcher reporting event: Success&quot;]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="reportingError" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Preserve patient result and flag job-level reporting failure" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <Assign DisplayName="Retain reporting exception for terminal job status" sap2010:WorkflowViewState.IdRef="Assign_13">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Object">[in_Config("_ReportingPublishException")]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Object">[reportingError]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log reporting failure without redispatch or automatic resend" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Dispatcher reporting publication failed. EventId=&quot; &amp; eventId &amp; &quot;; exception type=&quot; &amp; reportingError.GetType().FullName &amp; &quot;. Patient result is retained. Reconcile queue acceptance before rerunning; job will be faulted at shutdown.&quot;]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

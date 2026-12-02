@@ -1,0 +1,271 @@
+<Activity xmlns:crypto="clr-namespace:UiPath.Cryptography.Activities;assembly=UiPath.Cryptography.Activities" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:csv="clr-namespace:UiPath.CSV.Activities;assembly=UiPath.Excel.Activities" xmlns:json="clr-namespace:UiPath.Web.Activities.JSON;assembly=UiPath.Web.Activities" xmlns:web="clr-namespace:UiPath.Web.Activities;assembly=UiPath.Web.Activities" mc:Ignorable="sap sap2010" x:Class="Framework_RecordDispatchOutcome" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <x:Members>
+
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+
+    <x:Property Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
+
+    <x:Property Name="in_BusinessException" Type="InArgument(ui:BusinessRuleException)" />
+
+    <x:Property Name="in_SystemException" Type="InArgument(s:Exception)" />
+
+    <x:Property Name="in_RetryNumber" Type="InArgument(x:Int32)" />
+
+    <x:Property Name="in_TransactionID" Type="InArgument(x:String)" />
+
+    <x:Property Name="out_NotificationType" Type="OutArgument(x:String)" />
+
+  </x:Members>
+
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+
+  <TextExpression.NamespacesForImplementation>
+
+    <sco:Collection x:TypeArguments="x:String">
+
+      <x:String>System</x:String>
+
+      <x:String>System.Activities</x:String>
+
+      <x:String>System.Collections.Generic</x:String>
+
+      <x:String>System.Collections.ObjectModel</x:String>
+
+      <x:String>System.Data</x:String>
+
+      <x:String>System.IO</x:String>
+
+      <x:String>System.Linq</x:String>
+
+      <x:String>System.Text</x:String>
+
+      <x:String>System.Security.Cryptography</x:String>
+
+      <x:String>Newtonsoft.Json</x:String>
+
+      <x:String>UiPath.Core</x:String>
+
+      <x:String>UiPath.Core.Activities</x:String>
+
+      <x:String>GlobalVariablesNamespace</x:String>
+
+      <x:String>GlobalConstantsNamespace</x:String>
+
+    </sco:Collection>
+
+  </TextExpression.NamespacesForImplementation>
+
+  <TextExpression.ReferencesForImplementation>
+
+    <sco:Collection x:TypeArguments="AssemblyReference">
+
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+
+      <AssemblyReference>System.Runtime</AssemblyReference>
+
+      <AssemblyReference>System.Activities</AssemblyReference>
+
+      <AssemblyReference>System.Collections</AssemblyReference>
+
+      <AssemblyReference>System.Linq</AssemblyReference>
+
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+
+      <AssemblyReference>System.IO</AssemblyReference>
+
+      <AssemblyReference>System.Text.Encoding.Extensions</AssemblyReference>
+
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+
+      <AssemblyReference>ReusableComponents</AssemblyReference>
+
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+
+    <AssemblyReference>UiPath.Web.Activities</AssemblyReference><AssemblyReference>UiPath.Excel.Activities</AssemblyReference><AssemblyReference>UiPath.Testing.Activities</AssemblyReference><AssemblyReference>System.Net.Mail</AssemblyReference><AssemblyReference>System.Net.Primitives</AssemblyReference><AssemblyReference>UiPath.Cryptography.Activities</AssemblyReference></sco:Collection>
+
+  </TextExpression.ReferencesForImplementation>
+
+  <Sequence DisplayName="Record dispatch outcome" sap2010:WorkflowViewState.IdRef="Sequence_24">
+  <Sequence.Variables>
+    <Variable Name="outcomeStatus" x:TypeArguments="x:String"/>
+  </Sequence.Variables>
+  <ui:LogMessage DisplayName="Log Record dispatch outcome start" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Start Record dispatch outcome&quot;]"/>
+  <TryCatch DisplayName="Record dispatch outcome" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch.Try>
+      <Sequence DisplayName="Execute Record dispatch outcome" sap2010:WorkflowViewState.IdRef="Sequence_22">
+        <Assign DisplayName="Clear notification type" sap2010:WorkflowViewState.IdRef="Assign_23">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[out_NotificationType]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <If DisplayName="Classify business rejection" sap2010:WorkflowViewState.IdRef="If_11" Condition="[in_BusinessException IsNot Nothing]">
+          <If.Then>
+            <Sequence DisplayName="Classify business rejection then" sap2010:WorkflowViewState.IdRef="Sequence_20">
+              <Assign DisplayName="Set business outcome" sap2010:WorkflowViewState.IdRef="Assign_24">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[outcomeStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["BusinessException"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Count business rejection" sap2010:WorkflowViewState.IdRef="Assign_25">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Object">[in_Config("_BusinessRejectedCount")]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Object">[CInt(in_Config("_BusinessRejectedCount"))+1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <If DisplayName="Notify business rejection" sap2010:WorkflowViewState.IdRef="If_6" Condition="[CBool(in_Config(&quot;EnableBusinessEmail&quot;))]">
+                <If.Then>
+                  <Sequence DisplayName="Notify business rejection then" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                    <Assign DisplayName="Select business notification" sap2010:WorkflowViewState.IdRef="Assign_26">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[out_NotificationType]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">["Business"]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Then>
+              </If>
+            </Sequence>
+          </If.Then>
+          <If.Else>
+            <Sequence DisplayName="Classify business rejection else" sap2010:WorkflowViewState.IdRef="Sequence_21">
+              <If DisplayName="Classify system failure" sap2010:WorkflowViewState.IdRef="If_10" Condition="[in_SystemException IsNot Nothing]">
+                <If.Then>
+                  <Sequence DisplayName="Classify system failure then" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                    <If DisplayName="Check retry budget" sap2010:WorkflowViewState.IdRef="If_8" Condition="[in_RetryNumber&gt;=CInt(in_Config(&quot;MaxRetryNumber&quot;))]">
+                      <If.Then>
+                        <Sequence DisplayName="Check retry budget then" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                          <Assign DisplayName="Set terminal system outcome" sap2010:WorkflowViewState.IdRef="Assign_27">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[outcomeStatus]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">["SystemException"]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Count terminal system failure" sap2010:WorkflowViewState.IdRef="Assign_28">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Object">[in_Config("_TerminalSystemFailures")]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Object">[CInt(in_Config("_TerminalSystemFailures"))+1]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <If DisplayName="Notify exhausted retries" sap2010:WorkflowViewState.IdRef="If_7" Condition="[CBool(in_Config(&quot;EnableErrorEmail&quot;))]">
+                            <If.Then>
+                              <Sequence DisplayName="Notify exhausted retries then" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                <Assign DisplayName="Select system notification" sap2010:WorkflowViewState.IdRef="Assign_29">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[out_NotificationType]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">["System"]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                              </Sequence>
+                            </If.Then>
+                          </If>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence DisplayName="Check retry budget else" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                          <Assign DisplayName="Record pending retry" sap2010:WorkflowViewState.IdRef="Assign_30">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[outcomeStatus]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">["Retrying"]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Classify system failure else" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                    <Assign DisplayName="Read successful dispatch outcome" sap2010:WorkflowViewState.IdRef="Assign_31">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[outcomeStatus]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[in_TransactionItem.Field(Of String)("DispatchStatus")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <If DisplayName="Notify newly dispatched request" sap2010:WorkflowViewState.IdRef="If_9" Condition="[CBool(in_Config(&quot;EnableSuccessEmail&quot;)) AndAlso outcomeStatus=&quot;Dispatched&quot;]">
+                      <If.Then>
+                        <Sequence DisplayName="Notify newly dispatched request then" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                          <Assign DisplayName="Select success notification" sap2010:WorkflowViewState.IdRef="Assign_32">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[out_NotificationType]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">["Success"]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                  </Sequence>
+                </If.Else>
+              </If>
+            </Sequence>
+          </If.Else>
+        </If>
+        <Assign DisplayName="Store transaction outcome" sap2010:WorkflowViewState.IdRef="Assign_33">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:Object">[in_TransactionItem("DispatchStatus")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:Object">[outcomeStatus]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Store attempts used" sap2010:WorkflowViewState.IdRef="Assign_34">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:Object">[in_TransactionItem("AttemptCount")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:Object">[(in_RetryNumber+1).ToString()]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:LogMessage DisplayName="Log dispatch outcome" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Transaction &quot; &amp; in_TransactionID &amp; &quot;: &quot; &amp; outcomeStatus &amp; &quot;; attempts=&quot; &amp; (in_RetryNumber+1).ToString()]"/>
+        <ui:LogMessage DisplayName="Log Record dispatch outcome end" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;End Record dispatch outcome: Success&quot;]"/>
+      </Sequence>
+    </TryCatch.Try>
+    <TryCatch.Catches>
+      <Catch x:TypeArguments="s:Exception">
+        <ActivityAction x:TypeArguments="s:Exception">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Report Record dispatch outcome failure" sap2010:WorkflowViewState.IdRef="Sequence_23">
+            <ui:LogMessage DisplayName="Log Record dispatch outcome failure" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Warn" Message="[&quot;End Record dispatch outcome: Failed (&quot; &amp; exception.GetType().Name &amp; &quot;)&quot;]"/>
+            <Rethrow DisplayName="Preserve Record dispatch outcome failure" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+          </Sequence>
+        </ActivityAction>
+      </Catch>
+    </TryCatch.Catches>
+  </TryCatch>
+</Sequence>
+
+</Activity>

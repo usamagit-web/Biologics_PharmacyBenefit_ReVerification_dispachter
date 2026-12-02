@@ -1,0 +1,127 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Framework_ValidatePatientRecord" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members><x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" /><x:Property Name="in_PatientRecord" Type="InArgument(sd:DataRow)" /></x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Security.Cryptography</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.Extensions</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>ReusableComponents</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Cryptography.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Validate patient record" sap2010:WorkflowViewState.IdRef="Sequence_23">
+  <Sequence.Variables>
+    <Variable Name="eventDate" x:TypeArguments="s:DateTime"/>
+  </Sequence.Variables>
+  <ui:LogMessage DisplayName="Log Validate patient record start" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Start Validate patient record&quot;]"/>
+  <TryCatch DisplayName="Validate patient record" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch.Try>
+      <Sequence DisplayName="Execute Validate patient record" sap2010:WorkflowViewState.IdRef="Sequence_21">
+        <If DisplayName="Patient record supplied" sap2010:WorkflowViewState.IdRef="If_9" Condition="[Not (in_PatientRecord IsNot Nothing)]">
+          <If.Then>
+            <Sequence DisplayName="Patient record supplied then" sap2010:WorkflowViewState.IdRef="Sequence_16">
+              <Throw DisplayName="Reject Patient record supplied" sap2010:WorkflowViewState.IdRef="Throw_7" Exception="[New BusinessRuleException(&quot;Patient record is missing.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <ui:ForEach DisplayName="Validate required patient values" sap2010:WorkflowViewState.IdRef="ForEach`1_4" x:TypeArguments="x:String" Values="[DirectCast(in_Config(&quot;RequiredPatientColumns&quot;),Newtonsoft.Json.Linq.JArray).ToObject(Of List(Of String))()]">
+          <ui:ForEach.Body>
+            <ActivityAction x:TypeArguments="x:String">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:String" Name="fieldName"/>
+              </ActivityAction.Argument>
+              <Sequence DisplayName="For each fieldName" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <If DisplayName="Required patient value" sap2010:WorkflowViewState.IdRef="If_10" Condition="[Not (Not in_PatientRecord.IsNull(fieldName) AndAlso TypeOf in_PatientRecord(fieldName) Is String AndAlso Not String.IsNullOrWhiteSpace(in_PatientRecord.Field(Of String)(fieldName)))]">
+                  <If.Then>
+                    <Sequence DisplayName="Required patient value then" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                      <Throw DisplayName="Reject Required patient value" sap2010:WorkflowViewState.IdRef="Throw_8" Exception="[New BusinessRuleException(&quot;Required patient field is missing or blank: &quot; &amp; fieldName)]"/>
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEach.Body>
+        </ui:ForEach>
+        <If DisplayName="Six digit insurance BIN" sap2010:WorkflowViewState.IdRef="If_11" Condition="[Not (System.Text.RegularExpressions.Regex.IsMatch(in_PatientRecord.Field(Of String)(&quot;OnFileBIN&quot;),&quot;^[0-9]{6}$&quot;))]">
+          <If.Then>
+            <Sequence DisplayName="Six digit insurance BIN then" sap2010:WorkflowViewState.IdRef="Sequence_19">
+              <Throw DisplayName="Reject Six digit insurance BIN" sap2010:WorkflowViewState.IdRef="Throw_9" Exception="[New BusinessRuleException(&quot;OnFileBIN must contain six digits; preserve leading zeros.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <If DisplayName="ISO last event date" sap2010:WorkflowViewState.IdRef="If_12" Condition="[Not (DateTime.TryParseExact(in_PatientRecord.Field(Of String)(&quot;LastEventDate&quot;),&quot;yyyy-MM-dd&quot;,System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,eventDate))]">
+          <If.Then>
+            <Sequence DisplayName="ISO last event date then" sap2010:WorkflowViewState.IdRef="Sequence_20">
+              <Throw DisplayName="Reject ISO last event date" sap2010:WorkflowViewState.IdRef="Throw_10" Exception="[New BusinessRuleException(&quot;LastEventDate must use yyyy-MM-dd.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <ui:LogMessage DisplayName="Log Validate patient record end" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;End Validate patient record: Success&quot;]"/>
+      </Sequence>
+    </TryCatch.Try>
+    <TryCatch.Catches>
+      <Catch x:TypeArguments="s:Exception">
+        <ActivityAction x:TypeArguments="s:Exception">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Report Validate patient record failure" sap2010:WorkflowViewState.IdRef="Sequence_22">
+            <ui:LogMessage DisplayName="Log Validate patient record failure" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Warn" Message="[&quot;End Validate patient record: Failed (&quot; &amp; exception.GetType().Name &amp; &quot;)&quot;]"/>
+            <Rethrow DisplayName="Preserve Validate patient record failure" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+          </Sequence>
+        </ActivityAction>
+      </Catch>
+    </TryCatch.Catches>
+  </TryCatch>
+</Sequence>
+</Activity>

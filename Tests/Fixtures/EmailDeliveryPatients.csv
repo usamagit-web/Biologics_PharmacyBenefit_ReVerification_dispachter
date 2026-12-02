@@ -1,0 +1,2 @@
+PatientIdentifier,SourceQueue,LastEventType,LastEventDate,OnFileBIN,OnFilePCN,OnFilePayerName,OnFileMemberId
+TEST-MAIL-001,Demo email delivery,Re-verification needed,2026-11-13,000001,DEMO-MAIL,Demo Insurance Delivery Test,DEMO-MAIL-M001

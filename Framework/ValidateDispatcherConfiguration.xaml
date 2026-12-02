@@ -1,0 +1,205 @@
+<Activity xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:crypto="clr-namespace:UiPath.Cryptography.Activities;assembly=UiPath.Cryptography.Activities" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:csv="clr-namespace:UiPath.CSV.Activities;assembly=UiPath.Excel.Activities" xmlns:json="clr-namespace:UiPath.Web.Activities.JSON;assembly=UiPath.Web.Activities" xmlns:web="clr-namespace:UiPath.Web.Activities;assembly=UiPath.Web.Activities" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="Framework_ValidateDispatcherConfiguration" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Security.Cryptography</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.Extensions</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>ReusableComponents</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Cryptography.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Validate Dispatcher configuration" sap2010:WorkflowViewState.IdRef="Sequence_34">
+    <ui:LogMessage DisplayName="Log Validate Dispatcher configuration start" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Start Validate Dispatcher configuration&quot;]" />
+    <TryCatch DisplayName="Validate Dispatcher configuration" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch.Try>
+        <Sequence DisplayName="Execute Validate Dispatcher configuration" sap2010:WorkflowViewState.IdRef="Sequence_32">
+          <If DisplayName="Configuration supplied" sap2010:WorkflowViewState.IdRef="If_11" Condition="[Not (in_Config IsNot Nothing)]">
+            <If.Then>
+              <Sequence DisplayName="Configuration supplied then" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                <Throw DisplayName="Reject Configuration supplied" sap2010:WorkflowViewState.IdRef="Throw_9" Exception="[New ArgumentException(&quot;Configuration is required.&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If DisplayName="Validation metadata RequiredStringSettings" sap2010:WorkflowViewState.IdRef="If_12" Condition="[Not (in_Config.ContainsKey(&quot;RequiredStringSettings&quot;) AndAlso TypeOf in_Config(&quot;RequiredStringSettings&quot;) Is Newtonsoft.Json.Linq.JArray AndAlso DirectCast(in_Config(&quot;RequiredStringSettings&quot;),Newtonsoft.Json.Linq.JArray).Count&gt;0)]">
+            <If.Then>
+              <Sequence DisplayName="Validation metadata RequiredStringSettings then" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                <Throw DisplayName="Reject Validation metadata RequiredStringSettings" sap2010:WorkflowViewState.IdRef="Throw_10" Exception="[New ArgumentException(&quot;Missing or invalid validation metadata: RequiredStringSettings&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If DisplayName="Validation metadata RequiredBooleanSettings" sap2010:WorkflowViewState.IdRef="If_13" Condition="[Not (in_Config.ContainsKey(&quot;RequiredBooleanSettings&quot;) AndAlso TypeOf in_Config(&quot;RequiredBooleanSettings&quot;) Is Newtonsoft.Json.Linq.JArray AndAlso DirectCast(in_Config(&quot;RequiredBooleanSettings&quot;),Newtonsoft.Json.Linq.JArray).Count&gt;0)]">
+            <If.Then>
+              <Sequence DisplayName="Validation metadata RequiredBooleanSettings then" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <Throw DisplayName="Reject Validation metadata RequiredBooleanSettings" sap2010:WorkflowViewState.IdRef="Throw_11" Exception="[New ArgumentException(&quot;Missing or invalid validation metadata: RequiredBooleanSettings&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If DisplayName="Validation metadata RequiredIntegerSettings" sap2010:WorkflowViewState.IdRef="If_14" Condition="[Not (in_Config.ContainsKey(&quot;RequiredIntegerSettings&quot;) AndAlso TypeOf in_Config(&quot;RequiredIntegerSettings&quot;) Is Newtonsoft.Json.Linq.JArray AndAlso DirectCast(in_Config(&quot;RequiredIntegerSettings&quot;),Newtonsoft.Json.Linq.JArray).Count&gt;0)]">
+            <If.Then>
+              <Sequence DisplayName="Validation metadata RequiredIntegerSettings then" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                <Throw DisplayName="Reject Validation metadata RequiredIntegerSettings" sap2010:WorkflowViewState.IdRef="Throw_12" Exception="[New ArgumentException(&quot;Missing or invalid validation metadata: RequiredIntegerSettings&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If DisplayName="Validation metadata RequiredPatientColumns" sap2010:WorkflowViewState.IdRef="If_15" Condition="[Not (in_Config.ContainsKey(&quot;RequiredPatientColumns&quot;) AndAlso TypeOf in_Config(&quot;RequiredPatientColumns&quot;) Is Newtonsoft.Json.Linq.JArray AndAlso DirectCast(in_Config(&quot;RequiredPatientColumns&quot;),Newtonsoft.Json.Linq.JArray).Count&gt;0)]">
+            <If.Then>
+              <Sequence DisplayName="Validation metadata RequiredPatientColumns then" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                <Throw DisplayName="Reject Validation metadata RequiredPatientColumns" sap2010:WorkflowViewState.IdRef="Throw_13" Exception="[New ArgumentException(&quot;Missing or invalid validation metadata: RequiredPatientColumns&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If DisplayName="Validation metadata ReservedPatientColumns" sap2010:WorkflowViewState.IdRef="If_16" Condition="[Not (in_Config.ContainsKey(&quot;ReservedPatientColumns&quot;) AndAlso TypeOf in_Config(&quot;ReservedPatientColumns&quot;) Is Newtonsoft.Json.Linq.JArray AndAlso DirectCast(in_Config(&quot;ReservedPatientColumns&quot;),Newtonsoft.Json.Linq.JArray).Count&gt;0)]">
+            <If.Then>
+              <Sequence DisplayName="Validation metadata ReservedPatientColumns then" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                <Throw DisplayName="Reject Validation metadata ReservedPatientColumns" sap2010:WorkflowViewState.IdRef="Throw_14" Exception="[New ArgumentException(&quot;Missing or invalid validation metadata: ReservedPatientColumns&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:ForEach DisplayName="Validate string settings" sap2010:WorkflowViewState.IdRef="ForEach`1_3" x:TypeArguments="x:String" Values="[DirectCast(in_Config(&quot;RequiredStringSettings&quot;),Newtonsoft.Json.Linq.JArray).ToObject(Of List(Of String))()]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="settingKey" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="For each settingKey" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                  <If DisplayName="Required string setting" sap2010:WorkflowViewState.IdRef="If_17" Condition="[Not (in_Config.ContainsKey(settingKey) AndAlso in_Config(settingKey) IsNot Nothing AndAlso TypeOf in_Config(settingKey) Is String AndAlso Not String.IsNullOrWhiteSpace(DirectCast(in_Config(settingKey),String)))]">
+                    <If.Then>
+                      <Sequence DisplayName="Required string setting then" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                        <Throw DisplayName="Reject Required string setting" sap2010:WorkflowViewState.IdRef="Throw_15" Exception="[New ArgumentException(&quot;Missing or invalid string setting: &quot; &amp; settingKey)]" />
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+          <ui:ForEach DisplayName="Validate Boolean settings" sap2010:WorkflowViewState.IdRef="ForEach`1_4" x:TypeArguments="x:String" Values="[DirectCast(in_Config(&quot;RequiredBooleanSettings&quot;),Newtonsoft.Json.Linq.JArray).ToObject(Of List(Of String))()]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="settingKey" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="For each settingKey" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                  <If DisplayName="Required Boolean setting" sap2010:WorkflowViewState.IdRef="If_18" Condition="[Not (in_Config.ContainsKey(settingKey) AndAlso in_Config(settingKey) IsNot Nothing AndAlso TypeOf in_Config(settingKey) Is Boolean)]">
+                    <If.Then>
+                      <Sequence DisplayName="Required Boolean setting then" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                        <Throw DisplayName="Reject Required Boolean setting" sap2010:WorkflowViewState.IdRef="Throw_16" Exception="[New ArgumentException(&quot;Missing or invalid Boolean setting: &quot; &amp; settingKey)]" />
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+          <ui:ForEach DisplayName="Validate integer settings" sap2010:WorkflowViewState.IdRef="ForEach`1_5" x:TypeArguments="x:String" Values="[DirectCast(in_Config(&quot;RequiredIntegerSettings&quot;),Newtonsoft.Json.Linq.JArray).ToObject(Of List(Of String))()]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="settingKey" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="For each settingKey" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                  <If DisplayName="Required integer setting" sap2010:WorkflowViewState.IdRef="If_19" Condition="[Not (in_Config.ContainsKey(settingKey) AndAlso in_Config(settingKey) IsNot Nothing AndAlso (TypeOf in_Config(settingKey) Is Int64 OrElse TypeOf in_Config(settingKey) Is Int32) AndAlso CLng(in_Config(settingKey))&gt;=0)]">
+                    <If.Then>
+                      <Sequence DisplayName="Required integer setting then" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                        <Throw DisplayName="Reject Required integer setting" sap2010:WorkflowViewState.IdRef="Throw_17" Exception="[New ArgumentException(&quot;Missing or invalid integer setting: &quot; &amp; settingKey)]" />
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+          <If DisplayName="Configuration schema version" sap2010:WorkflowViewState.IdRef="If_20" Condition="[Not (CInt(in_Config(&quot;ConfigSchemaVersion&quot;))=2)]">
+            <If.Then>
+              <Sequence DisplayName="Configuration schema version then" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                <Throw DisplayName="Reject Configuration schema version" sap2010:WorkflowViewState.IdRef="Throw_18" Exception="[New ArgumentException(&quot;Unsupported config schema. Upload the reviewed schema 2 Config.json.&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If DisplayName="Bound Outlook connection" sap2010:WorkflowViewState.IdRef="If_21" Condition="[Not (DirectCast(in_Config(&quot;OutlookConnectionId&quot;),String)=&quot;ac567cab-dbf9-4d5b-861c-344d149c4337&quot;)]">
+            <If.Then>
+              <Sequence DisplayName="Bound Outlook connection then" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                <Throw DisplayName="Reject Bound Outlook connection" sap2010:WorkflowViewState.IdRef="Throw_19" Exception="[New ArgumentException(&quot;Rebind all Outlook activities before changing OutlookConnectionId.&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If DisplayName="Dispatcher retry limits" sap2010:WorkflowViewState.IdRef="If_22" Condition="[Not (CInt(in_Config(&quot;MaxRetryNumber&quot;))&lt;=10 AndAlso CDbl(in_Config(&quot;RetryDelaySeconds&quot;))&lt;=300)]">
+            <If.Then>
+              <Sequence DisplayName="Dispatcher retry limits then" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                <Throw DisplayName="Reject Dispatcher retry limits" sap2010:WorkflowViewState.IdRef="Throw_20" Exception="[New ArgumentException(&quot;Retry budget exceeds supported limits.&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If DisplayName="Cleanup process list" sap2010:WorkflowViewState.IdRef="If_23" Condition="[Not (in_Config.ContainsKey(&quot;ProcessesToKill&quot;) AndAlso TypeOf in_Config(&quot;ProcessesToKill&quot;) Is Newtonsoft.Json.Linq.JArray)]">
+            <If.Then>
+              <Sequence DisplayName="Cleanup process list then" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                <Throw DisplayName="Reject Cleanup process list" sap2010:WorkflowViewState.IdRef="Throw_21" Exception="[New ArgumentException(&quot;ProcessesToKill must be a JSON array.&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <If xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" DisplayName="Require separate patient and reporting queues" Condition="[String.Equals(DirectCast(in_Config(&quot;ReportingQueueName&quot;),String),DirectCast(in_Config(&quot;OrchestratorQueueName&quot;),String),StringComparison.OrdinalIgnoreCase) AndAlso String.Equals(DirectCast(in_Config(&quot;ReportingQueueFolder&quot;),String),DirectCast(in_Config(&quot;OrchestratorQueueFolder&quot;),String),StringComparison.OrdinalIgnoreCase)]" sap2010:WorkflowViewState.IdRef="If_24">
+            <If.Then>
+              <Sequence DisplayName="Reject patient queue as reporting destination" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                <Throw DisplayName="Reject conflicting reporting queue" Exception="[New ArgumentException(&quot;Reporting queue must differ from the patient queue.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_22" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:LogMessage DisplayName="Log Validate Dispatcher configuration end" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;End Validate Dispatcher configuration: Success&quot;]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Report Validate Dispatcher configuration failure" sap2010:WorkflowViewState.IdRef="Sequence_33">
+              <ui:LogMessage DisplayName="Log Validate Dispatcher configuration failure" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;End Validate Dispatcher configuration: Failed (&quot; &amp; exception.GetType().Name &amp; &quot;)&quot;]" />
+              <Rethrow DisplayName="Preserve Validate Dispatcher configuration failure" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

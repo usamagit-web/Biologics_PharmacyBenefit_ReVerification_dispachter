@@ -1,0 +1,129 @@
+<Activity xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:crypto="clr-namespace:UiPath.Cryptography.Activities;assembly=UiPath.Cryptography.Activities" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:csv="clr-namespace:UiPath.CSV.Activities;assembly=UiPath.Excel.Activities" xmlns:json="clr-namespace:UiPath.Web.Activities.JSON;assembly=UiPath.Web.Activities" xmlns:web="clr-namespace:UiPath.Web.Activities;assembly=UiPath.Web.Activities" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="Framework_ReadLocalConfiguration" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<x:Members><x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" /><x:Property Name="in_FilePath" Type="InArgument(x:String)" /><x:Property Name="out_Config" Type="OutArgument(scg:Dictionary(x:String, x:Object))" /></x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Security.Cryptography</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.Extensions</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>ReusableComponents</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    <AssemblyReference>UiPath.Web.Activities</AssemblyReference><AssemblyReference>UiPath.Excel.Activities</AssemblyReference><AssemblyReference>UiPath.Testing.Activities</AssemblyReference><AssemblyReference>System.Net.Mail</AssemblyReference><AssemblyReference>System.Net.Primitives</AssemblyReference><AssemblyReference>UiPath.Cryptography.Activities</AssemblyReference></sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="Read central configuration" sap2010:WorkflowViewState.IdRef="Sequence_15">
+  <Sequence.Variables>
+    <Variable Name="jsonText" x:TypeArguments="x:String"/>
+    <Variable Name="sections" x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:Object))"/>
+  </Sequence.Variables>
+  <ui:LogMessage DisplayName="Log Read configuration start" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Start Read configuration&quot;]"/>
+  <TryCatch DisplayName="Read configuration" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch.Try>
+      <Sequence DisplayName="Execute Read configuration" sap2010:WorkflowViewState.IdRef="Sequence_13">
+        <ui:ReadTextFile DisplayName="Read configuration JSON" sap2010:WorkflowViewState.IdRef="ReadTextFile_2" FileName="[in_FilePath]" Content="[jsonText]"/>
+        <web:DeserializeJson DisplayName="Deserialize central configuration" sap2010:WorkflowViewState.IdRef="DeserializeJson_2" x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:Object))" JsonString="[jsonText]" JsonObject="[sections]"/>
+        <If DisplayName="Central configuration sections" sap2010:WorkflowViewState.IdRef="If_3" Condition="[Not (sections IsNot Nothing AndAlso sections.ContainsKey(&quot;Settings&quot;) AndAlso sections.ContainsKey(&quot;Constants&quot;) AndAlso sections.ContainsKey(&quot;Validation&quot;))]">
+          <If.Then>
+            <Sequence DisplayName="Central configuration sections then" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <Throw DisplayName="Reject Central configuration sections" sap2010:WorkflowViewState.IdRef="Throw_3" Exception="[New ArgumentException(&quot;Config.json requires Settings, Constants and Validation sections. Upload the schema 2 configuration.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <Assign DisplayName="Create configuration dictionary" sap2010:WorkflowViewState.IdRef="Assign_6">
+          <Assign.To>
+            <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[out_Config]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[New Dictionary(Of String,Object)(StringComparer.Ordinal)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:ForEach DisplayName="Flatten central configuration" sap2010:WorkflowViewState.IdRef="ForEach`1_4" x:TypeArguments="scg:Dictionary(x:String, x:Object)" Values="[sections.Values]">
+          <ui:ForEach.Body>
+            <ActivityAction x:TypeArguments="scg:Dictionary(x:String, x:Object)">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="section"/>
+              </ActivityAction.Argument>
+              <Sequence DisplayName="For each section" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <If DisplayName="Configuration section object" sap2010:WorkflowViewState.IdRef="If_5" Condition="[Not (section IsNot Nothing)]">
+                  <If.Then>
+                    <Sequence DisplayName="Configuration section object then" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                      <Throw DisplayName="Reject Configuration section object" sap2010:WorkflowViewState.IdRef="Throw_5" Exception="[New ArgumentException(&quot;A configuration section is null.&quot;)]"/>
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <ui:ForEach DisplayName="Copy section entries" sap2010:WorkflowViewState.IdRef="ForEach`1_3" x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" Values="[section]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:Object)">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" Name="setting"/>
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="For each setting" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                        <If DisplayName="Unique configuration key" sap2010:WorkflowViewState.IdRef="If_4" Condition="[Not (Not out_Config.ContainsKey(setting.Key))]">
+                          <If.Then>
+                            <Sequence DisplayName="Unique configuration key then" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                              <Throw DisplayName="Reject Unique configuration key" sap2010:WorkflowViewState.IdRef="Throw_4" Exception="[New ArgumentException(&quot;Duplicate configuration key: &quot; &amp; setting.Key)]"/>
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                        <Assign DisplayName="Copy central setting" sap2010:WorkflowViewState.IdRef="Assign_7">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Object">[out_Config(setting.Key)]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Object">[setting.Value]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEach.Body>
+        </ui:ForEach>
+        <ui:LogMessage DisplayName="Log Read configuration end" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;End Read configuration: Success&quot;]"/>
+      </Sequence>
+    </TryCatch.Try>
+    <TryCatch.Catches>
+      <Catch x:TypeArguments="s:Exception">
+        <ActivityAction x:TypeArguments="s:Exception">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Report Read configuration failure" sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <ui:LogMessage DisplayName="Log Read configuration failure" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;End Read configuration: Failed (&quot; &amp; exception.GetType().Name &amp; &quot;)&quot;]"/>
+            <Rethrow DisplayName="Preserve Read configuration failure" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+          </Sequence>
+        </ActivityAction>
+      </Catch>
+    </TryCatch.Catches>
+  </TryCatch>
+</Sequence></Activity>

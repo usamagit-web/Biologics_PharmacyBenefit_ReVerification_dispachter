@@ -1,0 +1,242 @@
+<Activity xmlns:crypto="clr-namespace:UiPath.Cryptography.Activities;assembly=UiPath.Cryptography.Activities" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:csv="clr-namespace:UiPath.CSV.Activities;assembly=UiPath.Excel.Activities" xmlns:json="clr-namespace:UiPath.Web.Activities.JSON;assembly=UiPath.Web.Activities" xmlns:web="clr-namespace:UiPath.Web.Activities;assembly=UiPath.Web.Activities" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="Framework_SendOutlookNotification" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umam="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umamm="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Models;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umag="clr-namespace:UiPath.MicrosoftOffice365.Activities.General;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umage="clr-namespace:UiPath.MicrosoftOffice365.Activities.General.Enums;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <x:Members><x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" /><x:Property Name="in_Reference" Type="InArgument(x:String)" /><x:Property Name="in_Subject" Type="InArgument(x:String)" /><x:Property Name="in_Body" Type="InArgument(x:String)" /><x:Property Name="out_Status" Type="OutArgument(x:String)" /></x:Members>
+
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+
+  <TextExpression.NamespacesForImplementation>
+
+    <sco:Collection x:TypeArguments="x:String">
+
+      <x:String>System</x:String>
+
+      <x:String>System.Activities</x:String>
+
+      <x:String>System.Collections.Generic</x:String>
+
+      <x:String>System.Collections.ObjectModel</x:String>
+
+      <x:String>System.Data</x:String>
+
+      <x:String>System.IO</x:String>
+
+      <x:String>System.Linq</x:String>
+
+      <x:String>System.Text</x:String>
+
+      <x:String>System.Security.Cryptography</x:String>
+
+      <x:String>Newtonsoft.Json</x:String>
+
+      <x:String>UiPath.Core</x:String>
+
+      <x:String>UiPath.Core.Activities</x:String>
+
+      <x:String>GlobalVariablesNamespace</x:String>
+
+      <x:String>GlobalConstantsNamespace</x:String>
+
+    </sco:Collection>
+
+  </TextExpression.NamespacesForImplementation>
+
+  <TextExpression.ReferencesForImplementation>
+
+    <sco:Collection x:TypeArguments="AssemblyReference">
+
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+
+      <AssemblyReference>System.Runtime</AssemblyReference>
+
+      <AssemblyReference>System.Activities</AssemblyReference>
+
+      <AssemblyReference>System.Collections</AssemblyReference>
+
+      <AssemblyReference>System.Linq</AssemblyReference>
+
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+
+      <AssemblyReference>System.IO</AssemblyReference>
+
+      <AssemblyReference>System.Text.Encoding.Extensions</AssemblyReference>
+
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+
+      <AssemblyReference>ReusableComponents</AssemblyReference>
+
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+
+    <AssemblyReference>UiPath.Web.Activities</AssemblyReference><AssemblyReference>UiPath.Excel.Activities</AssemblyReference><AssemblyReference>UiPath.Testing.Activities</AssemblyReference><AssemblyReference>System.Net.Mail</AssemblyReference><AssemblyReference>System.Net.Primitives</AssemblyReference><AssemblyReference>UiPath.Cryptography.Activities</AssemblyReference></sco:Collection>
+
+  </TextExpression.ReferencesForImplementation>
+
+  <Sequence DisplayName="Send direct Outlook notification" sap2010:WorkflowViewState.IdRef="Sequence_22">
+  <Sequence.Variables>
+    <Variable Name="recipients" x:TypeArguments="s:String[]"/>
+    <Variable Name="validatedAddress" x:TypeArguments="x:String"/>
+    <Variable Name="strMessageId" x:TypeArguments="x:String"/>
+    <Variable Name="hasInlineBrandLogo" x:TypeArguments="x:Boolean" Default="False"/>
+    <Variable Name="logoAttachmentStatus" x:TypeArguments="x:Int32"/>
+  </Sequence.Variables>
+  <ui:LogMessage DisplayName="Log Send Outlook notification start" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Start Send Outlook notification&quot;]"/>
+  <TryCatch DisplayName="Send Outlook notification" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+    <TryCatch.Try>
+      <Sequence DisplayName="Execute Send Outlook notification" sap2010:WorkflowViewState.IdRef="Sequence_20">
+        <If DisplayName="Email content supplied" sap2010:WorkflowViewState.IdRef="If_9" Condition="[Not (Not String.IsNullOrWhiteSpace(in_Subject) AndAlso Not String.IsNullOrWhiteSpace(in_Body))]">
+          <If.Then>
+            <Sequence DisplayName="Email content supplied then" sap2010:WorkflowViewState.IdRef="Sequence_16">
+              <Throw DisplayName="Reject Email content supplied" sap2010:WorkflowViewState.IdRef="Throw_6" Exception="[New ArgumentException(&quot;Email subject and HTML body are required.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <Assign DisplayName="Read configured recipients" sap2010:WorkflowViewState.IdRef="Assign_8">
+          <Assign.To>
+            <OutArgument x:TypeArguments="s:String[]">[recipients]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="s:String[]">[DirectCast(in_Config("EmailRecipients"),String).Split(New Char(){";"c,","c},StringSplitOptions.RemoveEmptyEntries)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <If DisplayName="Recipient list supplied" sap2010:WorkflowViewState.IdRef="If_10" Condition="[Not (recipients.Length&gt;0)]">
+          <If.Then>
+            <Sequence DisplayName="Recipient list supplied then" sap2010:WorkflowViewState.IdRef="Sequence_17">
+              <Throw DisplayName="Reject Recipient list supplied" sap2010:WorkflowViewState.IdRef="Throw_7" Exception="[New ArgumentException(&quot;Configure at least one email recipient.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <ui:ForEach DisplayName="Validate recipient addresses" sap2010:WorkflowViewState.IdRef="ForEach`1_1" x:TypeArguments="x:String" Values="[recipients]">
+          <ui:ForEach.Body>
+            <ActivityAction x:TypeArguments="x:String">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:String" Name="address"/>
+              </ActivityAction.Argument>
+              <Sequence DisplayName="For each address" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <Assign DisplayName="Validate email address" sap2010:WorkflowViewState.IdRef="Assign_9">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[validatedAddress]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[New System.Net.Mail.MailAddress(address.Trim()).Address]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEach.Body>
+        </ui:ForEach>
+        <Assign DisplayName="Detect configured inline logo" sap2010:WorkflowViewState.IdRef="Assign_10">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:Boolean">[hasInlineBrandLogo]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:Boolean">[in_Body.Contains("cid:biologics-brand-logo")]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <If DisplayName="Bound Outlook account" sap2010:WorkflowViewState.IdRef="If_11" Condition="[Not (DirectCast(in_Config(&quot;OutlookConnectionId&quot;),String)=&quot;ac567cab-dbf9-4d5b-861c-344d149c4337&quot;)]">
+          <If.Then>
+            <Sequence DisplayName="Bound Outlook account then" sap2010:WorkflowViewState.IdRef="Sequence_19">
+              <Throw DisplayName="Reject Bound Outlook account" sap2010:WorkflowViewState.IdRef="Throw_8" Exception="[New ArgumentException(&quot;Rebind the Outlook activities to the configured account before sending.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <umam:SendMailConnections ArgumentAttachmentPaths="{x:Null}" AttachmentList="{x:Null}" AttachmentPaths="{x:Null}" Attachments="{x:Null}" Bcc="{x:Null}" Cc="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" MailboxBackup="{x:Reference __ReferenceID1}" ReplyTo="{x:Null}" SensitivityLabelId="{x:Null}" TextBody="{x:Null}" AttachmentInputMode="Existing" AuthScopesInvalid="False" Body="[in_Body]" ConnectionId="ac567cab-dbf9-4d5b-861c-344d149c4337" DisplayName="Prepare Outlook notification" sap2010:WorkflowViewState.IdRef="SendMailConnections_1" Importance="Normal" InputType="HTML" IsDeliveryReceiptRequested="False" IsReadReceiptRequested="False" Result="[strMessageId]" SaveAsDraft="[hasInlineBrandLogo]" Subject="[in_Subject]" To="[recipients]" UseConnectionService="True" UseSharedMailbox="False">
+          <umam:SendMailConnections.AttachmentsBackup>
+            <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Builder">
+              <usau:BackupSlot.BackupValues>
+                <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)"/>
+              </usau:BackupSlot.BackupValues>
+            </usau:BackupSlot>
+          </umam:SendMailConnections.AttachmentsBackup>
+          <umam:SendMailConnections.InputTypeBackup>
+            <usau:BackupSlot x:TypeArguments="umame:BodyInputType" StoredValue="HTML">
+              <usau:BackupSlot.BackupValues>
+                <scg:Dictionary x:TypeArguments="umame:BodyInputType, scg:List(x:Object)"/>
+              </usau:BackupSlot.BackupValues>
+            </usau:BackupSlot>
+          </umam:SendMailConnections.InputTypeBackup>
+          <umam:SendMailConnections.Mailbox>
+            <InArgument x:TypeArguments="x:String" x:Name="__ReferenceID0"/>
+          </umam:SendMailConnections.Mailbox>
+          <umam:SendMailConnections.MailboxArg>
+            <umamm:MailboxArgument SharedMailbox="{x:Reference __ReferenceID0}" UseSharedMailbox="False">
+              <umamm:MailboxArgument.Backup>
+                <usau:BackupSlot x:TypeArguments="umame:MailboxSelectionMode" x:Name="__ReferenceID1" StoredValue="NoMailbox">
+                  <usau:BackupSlot.BackupValues>
+                    <scg:Dictionary x:TypeArguments="umame:MailboxSelectionMode, scg:List(x:Object)"/>
+                  </usau:BackupSlot.BackupValues>
+                </usau:BackupSlot>
+              </umamm:MailboxArgument.Backup>
+            </umamm:MailboxArgument>
+          </umam:SendMailConnections.MailboxArg>
+        </umam:SendMailConnections>
+        <If DisplayName="Send prepared branded notification" sap2010:WorkflowViewState.IdRef="If_8" Condition="[hasInlineBrandLogo]">
+          <If.Then>
+            <Sequence DisplayName="Send prepared branded notification then" sap2010:WorkflowViewState.IdRef="Sequence_15">
+              <umag:HttpRequestConnections DisplayName="Attach inline Biologics logo" sap2010:WorkflowViewState.IdRef="HttpRequestConnections_1" ConnectionId="ac567cab-dbf9-4d5b-861c-344d149c4337" UseConnectionService="True" RequestUrl="[&quot;/me/messages/&quot; &amp; Uri.EscapeDataString(strMessageId) &amp; &quot;/attachments&quot;]" Body="[DirectCast(in_Config(&quot;EmailLogoAttachmentJson&quot;),String)]" HeadersVariable="[New Dictionary(Of String,String) From {{&quot;Content-Type&quot;,&quot;application/json&quot;}}]" ResponseStatus="[logoAttachmentStatus]">
+                <umag:HttpRequestConnections.RequestMethod>
+                  <InArgument x:TypeArguments="umage:RequestMethod">POST</InArgument>
+                </umag:HttpRequestConnections.RequestMethod>
+              </umag:HttpRequestConnections>
+              <If DisplayName="Inline logo attachment accepted" sap2010:WorkflowViewState.IdRef="If_7" Condition="[Not (logoAttachmentStatus=201)]">
+                <If.Then>
+                  <Sequence DisplayName="Inline logo attachment accepted then" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                    <Throw DisplayName="Reject inline logo attachment accepted" sap2010:WorkflowViewState.IdRef="Throw_5" Exception="[New InvalidOperationException(&quot;Outlook did not confirm the inline logo attachment. The draft was not sent.&quot;)]"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <umam:SendDraftEmailConnections DisplayName="Send branded Outlook notification" sap2010:WorkflowViewState.IdRef="SendDraftEmailConnections_1" ConnectionId="ac567cab-dbf9-4d5b-861c-344d149c4337" UseConnectionService="True" MessageId="[strMessageId]">
+                <umam:SendDraftEmailConnections.MailboxArg>
+                  <umamm:MailboxArgument UseSharedMailbox="False">
+                    <umamm:MailboxArgument.Backup>
+                      <usau:BackupSlot x:TypeArguments="umame:MailboxSelectionMode" StoredValue="NoMailbox">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:Dictionary x:TypeArguments="umame:MailboxSelectionMode, scg:List(x:Object)"/>
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </umamm:MailboxArgument.Backup>
+                  </umamm:MailboxArgument>
+                </umam:SendDraftEmailConnections.MailboxArg>
+              </umam:SendDraftEmailConnections>
+            </Sequence>
+          </If.Then>
+        </If>
+        <Assign DisplayName="Confirm Outlook submission" sap2010:WorkflowViewState.IdRef="Assign_11">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">["Sent"]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:LogMessage DisplayName="Log accepted email submission" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Outlook accepted notification submission. Inbox delivery is not verified.&quot;]"/>
+        <ui:LogMessage DisplayName="Log Send Outlook notification end" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;End Send Outlook notification: Success&quot;]"/>
+      </Sequence>
+    </TryCatch.Try>
+    <TryCatch.Catches>
+      <Catch x:TypeArguments="s:Exception">
+        <ActivityAction x:TypeArguments="s:Exception">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Report Send Outlook notification failure" sap2010:WorkflowViewState.IdRef="Sequence_21">
+            <ui:LogMessage DisplayName="Log Send Outlook notification failure" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Warn" Message="[&quot;End Send Outlook notification: Failed (&quot; &amp; exception.GetType().Name &amp; &quot;)&quot;]"/>
+            <Rethrow DisplayName="Preserve Send Outlook notification failure" sap2010:WorkflowViewState.IdRef="Rethrow_2"/>
+          </Sequence>
+        </ActivityAction>
+      </Catch>
+    </TryCatch.Catches>
+  </TryCatch>
+</Sequence>
+
+</Activity>

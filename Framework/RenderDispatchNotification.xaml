@@ -1,0 +1,372 @@
+<Activity xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:crypto="clr-namespace:UiPath.Cryptography.Activities;assembly=UiPath.Cryptography.Activities" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:csv="clr-namespace:UiPath.CSV.Activities;assembly=UiPath.Excel.Activities" xmlns:json="clr-namespace:UiPath.Web.Activities.JSON;assembly=UiPath.Web.Activities" xmlns:web="clr-namespace:UiPath.Web.Activities;assembly=UiPath.Web.Activities" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="Framework_RenderDispatchNotification" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+<x:Members><x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" /><x:Property Name="in_NotificationType" Type="InArgument(x:String)" /><x:Property Name="in_Reference" Type="InArgument(x:String)" /><x:Property Name="in_Stage" Type="InArgument(x:String)" /><x:Property Name="in_Attempts" Type="InArgument(x:Int32)" /><x:Property Name="in_Exception" Type="InArgument(s:Exception)" /><x:Property Name="out_Subject" Type="OutArgument(x:String)" /><x:Property Name="out_Body" Type="OutArgument(x:String)" /><x:Property Name="in_PatientRecord" Type="InArgument(sd:DataRow)" /></x:Members>
+
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+
+  <TextExpression.NamespacesForImplementation>
+
+    <sco:Collection x:TypeArguments="x:String">
+
+      <x:String>System</x:String>
+
+      <x:String>System.Activities</x:String>
+
+      <x:String>System.Collections.Generic</x:String>
+
+      <x:String>System.Collections.ObjectModel</x:String>
+
+      <x:String>System.Data</x:String>
+
+      <x:String>System.IO</x:String>
+
+      <x:String>System.Linq</x:String>
+
+      <x:String>System.Text</x:String>
+
+      <x:String>System.Security.Cryptography</x:String>
+
+      <x:String>Newtonsoft.Json</x:String>
+
+      <x:String>UiPath.Core</x:String>
+
+      <x:String>UiPath.Core.Activities</x:String>
+
+      <x:String>GlobalVariablesNamespace</x:String>
+
+      <x:String>GlobalConstantsNamespace</x:String>
+
+    </sco:Collection>
+
+  </TextExpression.NamespacesForImplementation>
+
+  <TextExpression.ReferencesForImplementation>
+
+    <sco:Collection x:TypeArguments="AssemblyReference">
+
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+
+      <AssemblyReference>System.Runtime</AssemblyReference>
+
+      <AssemblyReference>System.Activities</AssemblyReference>
+
+      <AssemblyReference>System.Collections</AssemblyReference>
+
+      <AssemblyReference>System.Linq</AssemblyReference>
+
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+
+      <AssemblyReference>System.IO</AssemblyReference>
+
+      <AssemblyReference>System.Text.Encoding.Extensions</AssemblyReference>
+
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+
+      <AssemblyReference>ReusableComponents</AssemblyReference>
+
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+
+    <AssemblyReference>UiPath.Web.Activities</AssemblyReference><AssemblyReference>UiPath.Excel.Activities</AssemblyReference><AssemblyReference>UiPath.Testing.Activities</AssemblyReference><AssemblyReference>System.Net.Mail</AssemblyReference><AssemblyReference>System.Net.Primitives</AssemblyReference><AssemblyReference>UiPath.Cryptography.Activities</AssemblyReference></sco:Collection>
+
+  </TextExpression.ReferencesForImplementation>
+
+<Sequence DisplayName="Render configured notification" sap2010:WorkflowViewState.IdRef="Sequence_11">
+  <Sequence.Variables>
+    <Variable Name="patientValue" x:TypeArguments="x:String"/>
+    <Variable Name="templateValues" x:TypeArguments="scg:Dictionary(x:String, x:String)"/>
+  </Sequence.Variables>
+  <ui:LogMessage DisplayName="Log Render notification start" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Start Render notification&quot;]"/>
+  <TryCatch DisplayName="Render notification" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+    <TryCatch.Try>
+      <Sequence DisplayName="Execute Render notification" sap2010:WorkflowViewState.IdRef="Sequence_9">
+        <If DisplayName="Notification kind" sap2010:WorkflowViewState.IdRef="If_1" Condition="[Not (New String(){&quot;Business&quot;,&quot;System&quot;,&quot;Success&quot;,&quot;Initialization&quot;}.Contains(in_NotificationType))]">
+          <If.Then>
+            <Sequence DisplayName="Notification kind then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+              <Throw DisplayName="Reject notification kind" sap2010:WorkflowViewState.IdRef="Throw_1" Exception="[New ArgumentException(&quot;Unsupported notification type.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <Assign DisplayName="Read configured HTML template" sap2010:WorkflowViewState.IdRef="Assign_1">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[out_Body]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("EmailHtmlTemplate"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Create template field collection" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign.To>
+            <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[templateValues]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(Of String,String)()]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email Title" sap2010:WorkflowViewState.IdRef="Assign_3">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Title")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("Notification" &amp; in_NotificationType &amp; "Title"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email Introduction" sap2010:WorkflowViewState.IdRef="Assign_4">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Introduction")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("Notification" &amp; in_NotificationType &amp; "Message"),String)]</InArgument>          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email Reason" sap2010:WorkflowViewState.IdRef="Assign_5">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Reason")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[If(in_NotificationType="Business" AndAlso in_Stage="Validate patient data",DirectCast(in_Config("NotificationMissingDataReason"),String),DirectCast(in_Config("Notification" &amp; in_NotificationType &amp; "Message"),String))]</InArgument>          </Assign.Value>
+        </Assign>
+        <If DisplayName="Use missing identifier reason" sap2010:WorkflowViewState.IdRef="If_3" Condition="[in_NotificationType=&quot;Business&quot; AndAlso in_Stage=&quot;Validate patient data&quot; AndAlso in_PatientRecord IsNot Nothing AndAlso in_PatientRecord.Table.Columns.Contains(&quot;PatientIdentifier&quot;) AndAlso (in_PatientRecord.IsNull(&quot;PatientIdentifier&quot;) OrElse String.IsNullOrWhiteSpace(in_PatientRecord.Field(Of String)(&quot;PatientIdentifier&quot;)))]">          <If.Then>
+            <Sequence DisplayName="Use missing identifier reason then" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <Assign DisplayName="Set missing identifier reason" sap2010:WorkflowViewState.IdRef="Assign_28">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[templateValues("Reason")]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("NotificationMissingIdentifierReason"),String)]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </If.Then>
+        </If>
+        <Assign DisplayName="Set email Action" sap2010:WorkflowViewState.IdRef="Assign_6">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Action")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("Notification" &amp; in_NotificationType &amp; "Action"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email BrandName" sap2010:WorkflowViewState.IdRef="Assign_7">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("BrandName")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("NotificationBrandName"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email ProcessLabel" sap2010:WorkflowViewState.IdRef="Assign_8">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("ProcessLabel")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("NotificationProcessLabel"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email Reference" sap2010:WorkflowViewState.IdRef="Assign_9">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Reference")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(in_Reference),DirectCast(in_Config("NotificationUnavailableText"),String),in_Reference)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email RunId" sap2010:WorkflowViewState.IdRef="Assign_10">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("RunId")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("_RunId"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email Stage" sap2010:WorkflowViewState.IdRef="Assign_11">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Stage")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(in_Stage),DirectCast(in_Config("NotificationUnavailableText"),String),in_Stage)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email ExceptionType" sap2010:WorkflowViewState.IdRef="Assign_12">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("ExceptionType")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[If(in_Exception Is Nothing,"None",in_Exception.GetType().FullName)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email Timestamp" sap2010:WorkflowViewState.IdRef="Assign_13">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Timestamp")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DateTime.UtcNow.ToString("o")]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email HeaderColor" sap2010:WorkflowViewState.IdRef="Assign_14">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("HeaderColor")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("Notification" &amp; in_NotificationType &amp; "Color"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email ProcessingBackground" sap2010:WorkflowViewState.IdRef="Assign_29">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("ProcessingBackground")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config(If(in_NotificationType="Business","NotificationBusinessProcessingBackground","NotificationProcessingBackground")),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email ProcessingBorder" sap2010:WorkflowViewState.IdRef="Assign_30">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("ProcessingBorder")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config(If(in_NotificationType="Business","NotificationBusinessProcessingBorder","NotificationProcessingBorder")),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email ProcessingColor" sap2010:WorkflowViewState.IdRef="Assign_31">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("ProcessingColor")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config(If(in_NotificationType="Business","NotificationBusinessProcessingColor","NotificationProcessingColor")),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email AttemptsLabel" sap2010:WorkflowViewState.IdRef="Assign_15">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("AttemptsLabel")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[If(in_NotificationType="System",DirectCast(in_Config("NotificationSystemAttemptsLabel"),String),DirectCast(in_Config("NotificationAttemptsLabel"),String))]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email Attempts" sap2010:WorkflowViewState.IdRef="Assign_16">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Attempts")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[If(in_NotificationType="System",in_Attempts.ToString() &amp; " / " &amp; (CInt(in_Config("MaxRetryNumber"))+1).ToString(),in_Attempts.ToString())]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email RetrySummary" sap2010:WorkflowViewState.IdRef="Assign_17">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("RetrySummary")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("Notification" &amp; in_NotificationType &amp; "RetryText"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email Footer" sap2010:WorkflowViewState.IdRef="Assign_18">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("Footer")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("NotificationFooter"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:ForEach DisplayName="Map available patient details" sap2010:WorkflowViewState.IdRef="ForEach`1_2" x:TypeArguments="x:String" Values="[New String(){&quot;PatientIdentifier&quot;,&quot;SourceQueue&quot;,&quot;LastEventType&quot;,&quot;LastEventDate&quot;,&quot;OnFileBIN&quot;,&quot;OnFilePCN&quot;,&quot;OnFilePayerName&quot;,&quot;OnFileMemberId&quot;}]">
+          <ui:ForEach.Body>
+            <ActivityAction x:TypeArguments="x:String">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:String" Name="patientField"/>
+              </ActivityAction.Argument>
+              <Sequence DisplayName="For each patientField" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <Assign DisplayName="Read patient detail as text" sap2010:WorkflowViewState.IdRef="Assign_24">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[patientValue]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[If(in_PatientRecord Is Nothing OrElse Not in_PatientRecord.Table.Columns.Contains(patientField),String.Empty,If(in_PatientRecord.IsNull(patientField),String.Empty,in_PatientRecord.Field(Of String)(patientField)))]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Set patient placeholder" sap2010:WorkflowViewState.IdRef="Assign_25">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[templateValues(patientField)]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(patientValue),DirectCast(in_Config("NotificationUnavailableText"),String),patientValue)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEach.Body>
+        </ui:ForEach>
+        <Assign DisplayName="Set email verification cycle" sap2010:WorkflowViewState.IdRef="Assign_26">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("VerificationCycle")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("VerificationCycle"),String)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Set email patient queue" sap2010:WorkflowViewState.IdRef="Assign_27">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[templateValues("PatientQueueName")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[If(in_Config.ContainsKey("OrchestratorQueueName"),DirectCast(in_Config("OrchestratorQueueName"),String),DirectCast(in_Config("NotificationUnavailableText"),String))]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <Assign DisplayName="Create configured subject" sap2010:WorkflowViewState.IdRef="Assign_19">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[out_Subject]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[DirectCast(in_Config("NotificationSubjectPrefix"),String) &amp; DirectCast(in_Config("NotificationSubjectBase"),String) &amp; " - " &amp; templateValues("Title") &amp; " - " &amp; in_Reference &amp; If(in_Config.ContainsKey("NotificationUniqueSubject") AndAlso CBool(in_Config("NotificationUniqueSubject"))," | " &amp; DirectCast(in_Config("NotificationSubjectRunLabel"),String) &amp; " " &amp; templateValues("RunId"),String.Empty)]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:ForEach DisplayName="Fill encoded HTML placeholders" sap2010:WorkflowViewState.IdRef="ForEach`1_1" x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Values="[templateValues]">
+          <ui:ForEach.Body>
+            <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="templateField"/>
+              </ActivityAction.Argument>
+              <Sequence DisplayName="For each templateField" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                <Assign DisplayName="Fill template placeholder" sap2010:WorkflowViewState.IdRef="Assign_20">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_Body]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[out_Body.Replace("{{" &amp; templateField.Key &amp; "}}",System.Net.WebUtility.HtmlEncode(templateField.Value))]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEach.Body>
+        </ui:ForEach>
+        <If DisplayName="Resolved HTML placeholders" sap2010:WorkflowViewState.IdRef="If_2" Condition="[Not (Not System.Text.RegularExpressions.Regex.IsMatch(out_Body,&quot;\{\{[A-Za-z][A-Za-z0-9_]*\}\}&quot;))]">
+          <If.Then>
+            <Sequence DisplayName="Resolved HTML placeholders then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <Throw DisplayName="Reject resolved html placeholders" sap2010:WorkflowViewState.IdRef="Throw_2" Exception="[New ArgumentException(&quot;Email HTML contains an unsupported placeholder.&quot;)]"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <ui:LogMessage DisplayName="Log Render notification end" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;End Render notification: Success&quot;]"/>
+      </Sequence>
+    </TryCatch.Try>
+    <TryCatch.Catches>
+      <Catch x:TypeArguments="s:Exception">
+        <ActivityAction x:TypeArguments="s:Exception">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Report Render notification failure" sap2010:WorkflowViewState.IdRef="Sequence_10">
+            <ui:LogMessage DisplayName="Log Render notification failure" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;End Render notification: Failed (&quot; &amp; exception.GetType().Name &amp; &quot;)&quot;]"/>
+            <Rethrow DisplayName="Preserve Render notification failure" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+          </Sequence>
+        </ActivityAction>
+      </Catch>
+    </TryCatch.Catches>
+  </TryCatch>
+</Sequence></Activity>

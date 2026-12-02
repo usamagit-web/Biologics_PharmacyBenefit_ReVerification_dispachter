@@ -1,0 +1,187 @@
+<Activity xmlns:crypto="clr-namespace:UiPath.Cryptography.Activities;assembly=UiPath.Cryptography.Activities" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:csv="clr-namespace:UiPath.CSV.Activities;assembly=UiPath.Excel.Activities" xmlns:json="clr-namespace:UiPath.Web.Activities.JSON;assembly=UiPath.Web.Activities" xmlns:web="clr-namespace:UiPath.Web.Activities;assembly=UiPath.Web.Activities" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" mc:Ignorable="sap sap2010" x:Class="Framework_NotifyDispatchEvent" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:re="clr-namespace:ReusableComponents.Email;assembly=ReusableComponents" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <x:Members>
+
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+
+    <x:Property Name="in_NotificationType" Type="InArgument(x:String)" />
+
+    <x:Property Name="in_Reference" Type="InArgument(x:String)" />
+
+    <x:Property Name="in_Stage" Type="InArgument(x:String)" />
+
+    <x:Property Name="in_Attempts" Type="InArgument(x:Int32)" />
+
+    <x:Property Name="in_Exception" Type="InArgument(s:Exception)" />
+
+    <x:Property Name="out_Status" Type="OutArgument(x:String)" />
+
+  <x:Property Name="in_PatientRecord" Type="InArgument(sd:DataRow)" /></x:Members>
+
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+
+  <TextExpression.NamespacesForImplementation>
+
+    <sco:Collection x:TypeArguments="x:String">
+
+      <x:String>System</x:String>
+
+      <x:String>System.Activities</x:String>
+
+      <x:String>System.Collections.Generic</x:String>
+
+      <x:String>System.Collections.ObjectModel</x:String>
+
+      <x:String>System.Data</x:String>
+
+      <x:String>System.IO</x:String>
+
+      <x:String>System.Linq</x:String>
+
+      <x:String>System.Text</x:String>
+
+      <x:String>System.Security.Cryptography</x:String>
+
+      <x:String>Newtonsoft.Json</x:String>
+
+      <x:String>UiPath.Core</x:String>
+
+      <x:String>UiPath.Core.Activities</x:String>
+
+      <x:String>GlobalVariablesNamespace</x:String>
+
+      <x:String>GlobalConstantsNamespace</x:String>
+
+    </sco:Collection>
+
+  </TextExpression.NamespacesForImplementation>
+
+  <TextExpression.ReferencesForImplementation>
+
+    <sco:Collection x:TypeArguments="AssemblyReference">
+
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+
+      <AssemblyReference>System.Runtime</AssemblyReference>
+
+      <AssemblyReference>System.Activities</AssemblyReference>
+
+      <AssemblyReference>System.Collections</AssemblyReference>
+
+      <AssemblyReference>System.Linq</AssemblyReference>
+
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+
+      <AssemblyReference>System.IO</AssemblyReference>
+
+      <AssemblyReference>System.Text.Encoding.Extensions</AssemblyReference>
+
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+
+      <AssemblyReference>ReusableComponents</AssemblyReference>
+
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+
+    <AssemblyReference>UiPath.Web.Activities</AssemblyReference><AssemblyReference>UiPath.Excel.Activities</AssemblyReference><AssemblyReference>UiPath.Testing.Activities</AssemblyReference><AssemblyReference>System.Net.Mail</AssemblyReference><AssemblyReference>System.Net.Primitives</AssemblyReference><AssemblyReference>UiPath.Cryptography.Activities</AssemblyReference></sco:Collection>
+
+  </TextExpression.ReferencesForImplementation>
+
+  <Sequence DisplayName="Notify Dispatcher outcome" sap2010:WorkflowViewState.IdRef="Sequence_14">
+  <Sequence.Variables>
+    <Variable Name="strSubject" x:TypeArguments="x:String"/>
+    <Variable Name="strBody" x:TypeArguments="x:String"/>
+  </Sequence.Variables>
+  <ui:LogMessage DisplayName="Log notification start" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Start notification&quot;]"/>
+  <Assign DisplayName="Initialize notification result" sap2010:WorkflowViewState.IdRef="Assign_9">
+    <Assign.To>
+      <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
+    </Assign.To>
+    <Assign.Value>
+      <InArgument x:TypeArguments="x:String">["Failed"]</InArgument>
+    </Assign.Value>
+  </Assign>
+  <TryCatch DisplayName="Handle notification independently" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+    <TryCatch.Try>
+      <Sequence DisplayName="Prepare and submit email" sap2010:WorkflowViewState.IdRef="Sequence_12">
+        <ui:InvokeWorkflowFile DisplayName="Render configured email" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" WorkflowFileName="Framework\RenderDispatchNotification.xaml" UnSafe="False">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_NotificationType">[in_NotificationType]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_Reference">[in_Reference]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_Stage">[in_Stage]</InArgument>
+            <InArgument x:TypeArguments="x:Int32" x:Key="in_Attempts">[in_Attempts]</InArgument>
+            <InArgument x:TypeArguments="s:Exception" x:Key="in_Exception">[in_Exception]</InArgument>
+            <InArgument x:TypeArguments="sd:DataRow" x:Key="in_PatientRecord">[in_PatientRecord]</InArgument>
+            <OutArgument x:TypeArguments="x:String" x:Key="out_Subject">[strSubject]</OutArgument>
+            <OutArgument x:TypeArguments="x:String" x:Key="out_Body">[strBody]</OutArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+        </ui:InvokeWorkflowFile>
+        <ui:InvokeWorkflowFile DisplayName="Send direct Outlook email" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" WorkflowFileName="Framework\SendOutlookNotification.xaml" UnSafe="False">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_Reference">[in_Reference]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_Subject">[strSubject]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_Body">[strBody]</InArgument>
+            <OutArgument x:TypeArguments="x:String" x:Key="out_Status">[out_Status]</OutArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+        </ui:InvokeWorkflowFile>
+        <Assign DisplayName="Count accepted notification" sap2010:WorkflowViewState.IdRef="Assign_10">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:Object">[in_Config("_NotificationsSent")]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:Object">[CInt(in_Config("_NotificationsSent"))+1]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:LogMessage DisplayName="Log notification outcome" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;End notification: &quot; &amp; out_Status]"/>
+      </Sequence>
+    </TryCatch.Try>
+    <TryCatch.Catches>
+      <Catch x:TypeArguments="s:Exception">
+        <ActivityAction x:TypeArguments="s:Exception">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="s:Exception" Name="notificationException"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Preserve patient outcome on mail failure" sap2010:WorkflowViewState.IdRef="Sequence_13">
+            <Assign DisplayName="Record notification failure" sap2010:WorkflowViewState.IdRef="Assign_11">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["Failed"]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:LogMessage DisplayName="Log notification failure" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Error" Message="[&quot;Email was not confirmed. Review Outlook Sent Items and job logs before manually retrying. Exception type=&quot; &amp; notificationException.GetType().Name]"/>
+            <If DisplayName="Count notification failure" sap2010:WorkflowViewState.IdRef="If_5" Condition="[in_Config IsNot Nothing AndAlso in_Config.ContainsKey(&quot;_NotificationFailures&quot;)]">
+              <If.Then>
+                <Sequence DisplayName="Count notification failure then" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <Assign DisplayName="Increment notification failure count" sap2010:WorkflowViewState.IdRef="Assign_12">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[in_Config("_NotificationFailures")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[CInt(in_Config("_NotificationFailures"))+1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+            </If>
+            <ui:LogMessage DisplayName="Log notification failure end" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Warn" Message="[&quot;End notification: Failed&quot;]"/>
+          </Sequence>
+        </ActivityAction>
+      </Catch>
+    </TryCatch.Catches>
+  </TryCatch>
+</Sequence>
+
+</Activity>
